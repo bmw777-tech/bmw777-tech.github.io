@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konverter Waktu Event Game ke WIB, WITA, WIT | BMW777</title>
+<meta name="description" content="Konversikan tanggal dan jam server ke WIB, WITA, dan WIT. Lihat perubahan hari dan salin jadwal untuk dibagikan ke tim.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Konverter Waktu Event Game", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "id", "browserRequirements": "JavaScript", "creator": {"@type": "Organization", "name": "BMW777", "url": "https://bmw777.tech/"}}, {"@type": "FAQPage", "inLanguage": "id", "mainEntity": [{"@type": "Question", "name": "Jika tertulis UTC+8, zona mana yang dipilih?", "acceptedAnswer": {"@type": "Answer", "text": "Pilih UTC +08:00 dan masukkan jam yang tertera. Hasil WITA akan sama dengan jam server. WIB satu jam lebih awal dan WIT satu jam lebih akhir."}}, {"@type": "Question", "name": "Bagaimana jika pengumuman hanya menyebut waktu server?", "acceptedAnswer": {"@type": "Answer", "text": "Cek keterangan zona waktu di pengaturan game atau pengumuman penerbit. Jika selisih dari UTC belum jelas, tunda membagikan jadwal. Nama server saja belum cukup untuk menentukan jam."}}, {"@type": "Question", "name": "Apakah perubahan waktu musim panas dihitung otomatis?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Alat ini memakai selisih UTC tetap yang kamu pilih. Gunakan selisih yang berlaku pada tanggal event, terutama untuk jadwal dari negara yang menerapkan waktu musim panas."}}]}]}</script>
+</head>
+<body>
+<header><div class="wrap top"><div class="logo"><img src="logo.svg" width="33" height="33" alt=""> BMW777</div><span>Alat bantu pemain</span></div></header>
+<main class="wrap">
+<section class="intro">
+<div><div class="flag">WAKTU SERVER <span>→</span> INDONESIA</div>
+<h1>Jam berapa event dimulai?</h1>
+<p>Masukkan tanggal, jam, dan zona waktu dari pengumuman game. Bandingkan jadwal di WIB, WITA, dan WIT sebelum membagikannya ke tim.</p></div>
+<svg aria-hidden="true" viewBox="0 0 250 150" width="250" height="150"><g fill="none" stroke="#7f78bf" stroke-width="1.4"><ellipse cx="128" cy="78" rx="111" ry="33" transform="rotate(-19 128 78)"/><ellipse cx="128" cy="78" rx="94" ry="51" transform="rotate(26 128 78)" stroke-dasharray="3 5"/></g><circle cx="125" cy="75" r="60" fill="#242559" stroke="#6763b6" stroke-width="3"/><circle cx="125" cy="75" r="51" stroke="#c8c9ff" stroke-dasharray="1.8 11.55" stroke-width="5" fill="none"/><path d="M125 42V75L151 89" stroke="#65f3d1" fill="none" stroke-linecap="round" stroke-width="7"/><circle cx="125" cy="75" r="5" fill="white"/><circle cx="224" cy="36" r="6" fill="#bdb7ff"/><circle cx="30" cy="111" r="5" fill="#65f3d1"/><path d="m48 23 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff2ae"/></svg>
+</section>
+<div class="layout"><aside><nav aria-label="Daftar isi"><strong>Di halaman ini</strong><a href="#alat">Konverter</a><a href="#cara">Cara membaca hasil</a><a href="#faq">FAQ</a><a href="#sumber">Sumber</a></nav></aside>
+<div class="content">
+<section id="alat" class="tool">
+<div class="flex"><h2>Jadwal server</h2><button id="reset" type="button">Isi contoh</button></div>
+<div class="fields"><label>Tanggal<input type="date" id="date" min="2000-01-01" max="2099-12-31" value="2026-12-31" required></label><label>Jam server<input type="time" id="time" value="16:30" required></label><label>Zona server<select id="offset" aria-describedby="info"><option value="0">UTC +00:00</option></select></label></div>
+<p class="muted" id="info">Contoh simulasi 31 Desember 2026, pukul 16.30 UTC. Ubah isian sesuai pengumuman event.</p>
+<noscript>Aktifkan JavaScript untuk mengonversi jadwal. Contoh hasil tersedia di bawah.</noscript>
+<div class="results" id="results" aria-live="polite"></div>
+<div class="actions"><button id="copy" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></svg>Salin jadwal</button><span id="msg" role="status"></span></div>
+<textarea aria-label="Jadwal untuk disalin manual" id="manual" readonly hidden></textarea>
+</section>
+<section id="cara"><h2>Satu event, dua tanggal</h2>
+<p>Misalnya, event dimulai pada 31 Desember 2026 pukul 16.30 UTC. Pemain di Jakarta harus siap pada <strong>31 Desember pukul 23.30 WIB</strong>. Rekan di Makassar dan Jayapura sudah memasuki <strong>1 Januari 2027</strong>, masing-masing pukul 00.30 WITA dan 01.30 WIT.</p>
+<p>Sebelum mengirim pengingat, baca tanggal di setiap kolom. Label “esok hari” dan “hari sebelumnya” memakai tanggal pengumuman sebagai acuan. Tekan <strong>Salin jadwal</strong> lalu tempelkan hasil ke obrolan tim.</p></section>
+<section id="faq"><h2>Pertanyaan umum</h2>
+<details><summary>Jika tertulis UTC+8, zona mana yang dipilih?</summary><p>Pilih UTC +08:00 dan masukkan jam yang tertera. Hasil WITA akan sama dengan jam server. WIB satu jam lebih awal dan WIT satu jam lebih akhir.</p></details>
+<details><summary>Bagaimana jika pengumuman hanya menyebut waktu server?</summary><p>Cek keterangan zona waktu di pengaturan game atau pengumuman penerbit. Jika selisih dari UTC belum jelas, tunda membagikan jadwal. Nama server saja belum cukup untuk menentukan jam.</p></details>
+<details><summary>Apakah perubahan waktu musim panas dihitung otomatis?</summary><p>Tidak. Alat ini memakai selisih UTC tetap yang kamu pilih. Gunakan selisih yang berlaku pada tanggal event, terutama untuk jadwal dari negara yang menerapkan waktu musim panas.</p></details>
+</section>
+<section id="sumber"><h2>Dasar perhitungan</h2><p>Jam server dikurangi selisih zona asal, lalu ditambah 7 jam untuk WIB, 8 jam untuk WITA, atau 9 jam untuk WIT. Perhitungan berjalan di perangkatmu tanpa meminta ID pemain.</p>
+<p>Rujukan <a href="https://www.bmkg.go.id/tanda-waktu">Tanda Waktu Nasional dari BMKG</a> dan dokumentasi <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC">Date.UTC di MDN</a>.</p></section>
+</div></div></main>
+<footer><div class="wrap top"><span>© 2026 <a href="https://bmw777.tech/">bmw777</a></span><span>Konverter waktu event</span></div></footer>
+</body></html>
